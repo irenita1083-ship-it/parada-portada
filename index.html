@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira antes de buscar: lee una portada</title>
+<style>
+:root{--verde:#0b5d3b;--fondo:#f7f5ef;--texto:#1a1a1a;--borde:#6b6b6b;--aviso:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5;color:var(--texto);background:var(--fondo)}
+header{background:var(--verde);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 0;font-size:.9rem}
+main{max-width:640px;margin:0 auto;padding:16px}
+.progreso{margin-bottom:12px}
+.barra{height:12px;background:#ddd;border-radius:6px;overflow:hidden}
+.barra div{height:100%;width:0;background:var(--verde);transition:width .2s}
+#etiqueta{font-weight:bold;margin:0 0 4px}
+section[hidden]{display:none}
+h2{font-size:1.35rem;margin:8px 0}
+label,legend{display:block;font-weight:bold;margin:14px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border:2px solid var(--borde);border-radius:8px;background:#fff}
+textarea{min-height:110px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:10px 0}
+.check input{width:26px;height:26px;flex:none;margin-top:2px}
+button,.boton{font:inherit;min-height:48px;padding:10px 18px;border-radius:8px;border:2px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;text-decoration:none;display:inline-block}
+button.principal{background:var(--verde);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.aviso{background:var(--aviso);border-left:6px solid #d97706;padding:10px 12px;border-radius:6px;margin:12px 0}
+.video{background:#fff;border:2px solid var(--borde);border-radius:10px;overflow:hidden}
+.video svg{display:block;width:100%;height:auto;background:#fff}
+.sub{background:#111;color:#fff;padding:10px 12px;min-height:3.6em;font-size:1.05rem}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;padding:10px}
+.stage{position:relative;aspect-ratio:2/3;max-width:420px;margin:0 auto;background:#efe9db;overflow:hidden}
+.stage svg,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:contain;background:#efe9db}
+.hl{position:absolute;opacity:0;background:rgba(255,190,0,.35);border:3px solid #b45309;pointer-events:none}
+.hl.wrap{inset:0;background:none;border:0}
+.hl.wrap span{position:absolute;top:0;bottom:0;width:22%;background:rgba(255,190,0,.35);border:3px solid #b45309}
+.hl.on{opacity:1}
+details{margin-top:12px;background:#fff;border:2px solid var(--borde);border-radius:8px;padding:8px 12px}
+summary{cursor:pointer;font-weight:bold}
+.pista{margin:6px 0}
+.contador{font-size:.95rem;margin-top:4px}
+.contador.mal{color:#b00020;font-weight:bold}
+.resumen dt{font-weight:bold;margin-top:12px}
+.resumen dd{margin:2px 0 0;white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){.barra div{transition:none}}
+@media print{header,.progreso,.nav,.ctrl,.noprint{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mira antes de buscar: lee una portada</h1>
+  <p>Parada modelo · Iglesia de Santa María la Real (Aranda de Duero)</p>
+</header>
+<main>
+  <div class="progreso" aria-live="polite">
+    <p id="etiqueta">Introducción</p>
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="pb"><div id="relleno"></div></div>
+  </div>
+
+  <section id="p0" aria-labelledby="t0">
+    <h2 id="t0">Antes de empezar: mira el vídeo</h2>
+    <p>Dura menos de un minuto, no tiene sonido y lleva el texto en pantalla. No da las respuestas: solo enseña cómo mirar una portada. No hay cronómetro ni puntuación.</p>
+    <div class="video">
+      <div class="stage" id="stage">
+        <svg id="svg" viewBox="0 0 300 450" role="img" aria-label="Esquema ilustrativo de una portada con puerta, lados y arcos" preserveAspectRatio="xMidYMid meet">
+          <rect x="0" y="0" width="300" height="450" fill="#efe9db"/>
+          <g transform="translate(0,190)">
+            <path d="M60 260 V120 A90 90 0 0 1 240 120 V260 Z" fill="#d6c9b0" stroke="#7a6a4a"/>
+            <path d="M80 260 V125 A70 70 0 0 1 220 125 V260 Z" fill="#c4b496" stroke="#7a6a4a"/>
+            <path d="M100 260 V130 A50 50 0 0 1 200 130 V260 Z" fill="#a99a7a" stroke="#7a6a4a"/>
+            <path d="M125 260 V170 A25 25 0 0 1 175 170 V260 Z" fill="#5b4636"/>
+          </g>
+        </svg>
+        <img id="foto" alt="Fotografía de la portada gótica de la iglesia de Santa María la Real, Aranda de Duero" hidden>
+        <div class="hl" id="h0" style="left:15%;right:15%;bottom:0;height:38%"></div>
+        <div class="hl wrap" id="h1"><span style="left:0"></span><span style="right:0"></span></div>
+        <div class="hl" id="h2" style="left:0;right:0;top:0;height:35%"></div>
+      </div>
+      <div class="sub" id="sub" aria-live="off">Pulsa «Ver vídeo» para empezar.</div>
+      <div class="ctrl">
+        <button type="button" class="principal" id="vplay">Ver vídeo</button>
+        <button type="button" id="vprev">Anterior</button>
+        <button type="button" id="vnext">Siguiente</button>
+      </div>
+    </div>
+    <p class="contador" id="vnota">Esquema ilustrativo de una portada; no es la portada real.</p>
+    <details open>
+      <summary>Transcripción del vídeo</summary>
+      <ol id="trans"></ol>
+    </details>
+    <div class="nav"><span></span><button type="button" class="principal" data-next>Empezar la parada</button></div>
+  </section>
+
+  <section id="p1" hidden aria-labelledby="t1">
+    <h2 id="t1">1. Seguridad</h2>
+    <p>Antes de mirar nada, confirmad que estáis bien situados. Solo se usa la pantalla cuando el equipo está parado.</p>
+    <label class="check"><input type="checkbox" id="seg1"> Estamos detenidos en un lugar seguro, fuera de la calzada y sin entorpecer el paso.</label>
+    <label class="check"><input type="checkbox" id="seg2"> No vamos a fotografiar a personas identificables.</label>
+    <label class="check"><input type="checkbox" id="seg3"> Hemos repartido las cuatro funciones: observación; documentación y fuentes; comunicación y accesibilidad; coordinación y seguridad.</label>
+    <p class="aviso" id="avisoseg">Marca las tres casillas para continuar.</p>
+    <div class="nav"><button type="button" data-prev>Atrás</button><button type="button" class="principal" data-next id="nextseg" disabled>Siguiente</button></div>
+  </section>
+
+  <section id="p2" hidden aria-labelledby="t2">
+    <h2 id="t2">2. Mirar sin buscar</h2>
+    <p>Guarda el móvil y observa la portada con calma, unos dos minutos. No busques nada en internet. Después anota tres elementos que has visto.</p>
+    <label for="e1">Elemento 1</label><input type="text" id="e1" autocomplete="off">
+    <label for="e2">Elemento 2</label><input type="text" id="e2" autocomplete="off">
+    <label for="e3">Elemento 3</label><input type="text" id="e3" autocomplete="off">
+    <p class="aviso">No hay límite de tiempo. Si necesitas más, tómalo.</p>
+    <div class="nav"><button type="button" data-prev>Atrás</button><button type="button" class="principal" data-next>Siguiente</button></div>
+  </section>
+
+  <section id="p3" hidden aria-labelledby="t3">
+    <h2 id="t3">3. Preguntarse</h2>
+    <p>Elige uno de tus elementos y formula una hipótesis: ¿para qué sirve o qué puede significar?</p>
+    <fieldset style="border:0;padding:0;margin:0"><legend>Elemento elegido</legend><div id="opciones"></div></fieldset>
+    <label for="hip">Mi hipótesis</label>
+    <textarea id="hip" placeholder="Creo que… porque…"></textarea>
+    <details><summary>¿Necesitas una pista?</summary>
+      <p class="pista"><strong>Pista 1 · Dónde mirar:</strong> primero la puerta, después los lados y por último la parte alta.</p>
+      <p class="pista"><strong>Pista 2 · Qué comparar:</strong> fíjate en qué se repite y qué cambia entre la parte baja y la alta.</p>
+      <p class="pista"><strong>Pista 3 · Vocabulario:</strong> portada, jambas, dintel, arquivolta, tímpano, capitel, imposta, hornacina.</p>
+    </details>
+    <div class="nav"><button type="button" data-prev>Atrás</button><button type="button" class="principal" data-next>Siguiente</button></div>
+  </section>
+
+  <section id="p4" hidden aria-labelledby="t4">
+    <h2 id="t4">4. Contrastar</h2>
+    <p>Ahora sí puedes buscar. Consulta las fuentes, confirma o corrige tu hipótesis e indica de dónde sale cada dato.</p>
+    <p><a class="boton" target="_blank" rel="noopener" href="https://www.archiburgos.es/parroquias/parroquia-santa-maria-aranda-de-duero/">Fuente 1: Archidiócesis de Burgos</a></p>
+    <p><a class="boton" target="_blank" rel="noopener" href="https://turismoarandadeduero.es/lugares/iglesia-de-santa-maria-la-real/">Fuente 2: Turismo en Aranda de Duero</a></p>
+    <p class="aviso">Los enlaces necesitan conexión. Sin ella, usad la ficha en PDF. Si las fuentes no coinciden, anotadlo: forma parte del ejercicio.</p>
+    <label for="fuente">Fuente consultada</label><input type="text" id="fuente" autocomplete="off">
+    <label for="dato">Dato que confirma o corrige tu hipótesis</label><textarea id="dato"></textarea>
+    <fieldset style="border:0;padding:0;margin:0"><legend>Resultado</legend>
+      <label class="check"><input type="radio" name="res" value="Hipótesis confirmada"> Mi hipótesis se confirma.</label>
+      <label class="check"><input type="radio" name="res" value="Hipótesis corregida"> He tenido que corregirla.</label>
+    </fieldset>
+    <label for="corr">¿Qué has cambiado y por qué? (opcional)</label><textarea id="corr"></textarea>
+    <div class="nav"><button type="button" data-prev>Atrás</button><button type="button" class="principal" data-next>Siguiente</button></div>
+  </section>
+
+  <section id="p5" hidden aria-labelledby="t5">
+    <h2 id="t5">5. Explicar</h2>
+    <p>Redacta una explicación de 60 palabras como máximo para un tipo de visitante.</p>
+    <label for="vis">Tipo de visitante</label>
+    <select id="vis">
+      <option>Familia con niños</option>
+      <option>Persona que visita la ciudad por primera vez</option>
+      <option>Persona con discapacidad auditiva</option>
+      <option>Visitante con poco tiempo</option>
+    </select>
+    <label for="exp">Mi explicación</label>
+    <textarea id="exp"></textarea>
+    <p class="contador" id="cont" aria-live="polite">0 de 60 palabras</p>
+    <label class="check"><input type="checkbox" id="foto1"> Tengo una fotografía de un detalle, sin personas, para subir al aula virtual.</label>
+    <div class="nav"><button type="button" data-prev>Atrás</button><button type="button" class="principal" data-next>Ver resumen</button></div>
+  </section>
+
+  <section id="p6" hidden aria-labelledby="t6">
+    <h2 id="t6">Resumen del equipo</h2>
+    <p class="aviso noprint">Tus respuestas no se envían a ningún servidor y se pierden al recargar la página. Cópialas o descárgalas y entrégalas en el aula virtual.</p>
+    <dl class="resumen" id="resumen"></dl>
+    <div class="ctrl noprint">
+      <button type="button" class="principal" id="copiar">Copiar</button>
+      <button type="button" id="descargar">Descargar .txt</button>
+      <button type="button" id="imprimir">Imprimir / guardar PDF</button>
+    </div>
+    <p id="estado" role="status"></p>
+    <div class="nav"><button type="button" data-prev>Atrás</button><span></span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var FOTO = "https://commons.wikimedia.org/wiki/Special:FilePath/Sta_Maria_La_Real3.jpg?width=900";
+  var ids = ["p0","p1","p2","p3","p4","p5","p6"];
+  var paso = 0;
+  var $ = function(i){return document.getElementById(i)};
+  var etiquetas = ["Introducción","Paso 1 de 5","Paso 2 de 5","Paso 3 de 5","Paso 4 de 5","Paso 5 de 5","Resumen"];
+  var escenas = [
+    {t:"Empieza por la parte baja, donde está la puerta. Mírala con calma.", h:"h0"},
+    {t:"Ahora mira los lados.", h:"h1"},
+    {t:"Por último, levanta la vista a la parte alta.", h:"h2"},
+    {t:"Antes de buscar: anota qué ves, qué deduces y qué te dicen las fuentes.", h:null},
+    {t:"Después contrasta con las fuentes e indica de dónde sale cada dato.", h:null}
+  ];
+  var DUR = 8000, esc = 0, timer = null, reproduciendo = false;
+
+  var im=$("foto");
+  im.onload=function(){im.hidden=false;$("svg").style.display="none";$("vnota").textContent="Fotografía de la portada de Santa María la Real (Aranda de Duero): Nanosanchez, Wikimedia Commons, dominio público (CC0). Las zonas resaltadas son orientativas.";};
+  im.onerror=function(){im.hidden=true;};
+  im.src=FOTO;
+
+  var tr = $("trans");
+  escenas.forEach(function(e,i){var li=document.createElement("li");li.textContent="("+(i*8)+" s) "+e.t;tr.appendChild(li);});
+
+  function mostrarEscena(i){
+    esc = Math.max(0,Math.min(escenas.length-1,i));
+    ["h0","h1","h2"].forEach(function(h){$(h).classList.remove("on")});
+    if (escenas[esc].h) $(escenas[esc].h).classList.add("on");
+    $("sub").textContent = escenas[esc].t;
+  }
+  function parar(){ clearTimeout(timer); reproduciendo=false; $("vplay").textContent = "Ver vídeo"; }
+  function tick(){
+    if (!reproduciendo) return;
+    timer = setTimeout(function(){
+      if (esc < escenas.length-1){ mostrarEscena(esc+1); tick(); }
+      else { parar(); $("vplay").textContent="Ver de nuevo"; }
+    }, DUR);
+  }
+  $("vplay").addEventListener("click", function(){
+    if (reproduciendo){ parar(); $("vplay").textContent="Continuar"; return; }
+    if ($("vplay").textContent==="Ver de nuevo" || $("vplay").textContent==="Ver vídeo") mostrarEscena(0);
+    reproduciendo=true; $("vplay").textContent="Pausa"; tick();
+  });
+  $("vprev").addEventListener("click", function(){ parar(); mostrarEscena(esc-1); $("vplay").textContent="Continuar"; });
+  $("vnext").addEventListener("click", function(){ parar(); mostrarEscena(esc+1); $("vplay").textContent="Continuar"; });
+
+  function opciones(){
+    var cont = $("opciones"); cont.textContent = "";
+    var previo = (document.querySelector('input[name="el"]:checked')||{}).value;
+    var n = 0;
+    ["e1","e2","e3"].forEach(function(id,i){
+      var v = $(id).value.trim(); if(!v) return; n++;
+      var l = document.createElement("label"); l.className="check";
+      var r = document.createElement("input"); r.type="radio"; r.name="el"; r.value=v;
+      if (v===previo) r.checked = true;
+      l.appendChild(r); l.appendChild(document.createTextNode(" "+v)); cont.appendChild(l);
+    });
+    if (!n){ var p=document.createElement("p"); p.className="aviso"; p.textContent="Vuelve al paso 2 y anota al menos un elemento."; cont.appendChild(p); }
+  }
+
+  function contar(){
+    var t = $("exp").value.trim(); var n = t ? t.split(/\s+/).length : 0;
+    var c = $("cont"); c.textContent = n+" de 60 palabras" + (n>60 ? " · te pasas, acórtala" : "");
+    c.className = "contador" + (n>60 ? " mal" : "");
+    return n;
+  }
+  $("exp").addEventListener("input", contar);
+
+  function segOk(){
+    var ok = $("seg1").checked && $("seg2").checked && $("seg3").checked;
+    $("nextseg").disabled = !ok;
+    $("avisoseg").textContent = ok ? "Todo listo. Puedes continuar." : "Marca las tres casillas para continuar.";
+  }
+  ["seg1","seg2","seg3"].forEach(function(i){$(i).addEventListener("change",segOk)});
+
+  function datos(){
+    var el = (document.querySelector('input[name="el"]:checked')||{}).value || "(sin elegir)";
+    var res = (document.querySelector('input[name="res"]:checked')||{}).value || "(sin indicar)";
+    return [
+      ["Tres elementos observados", ["e1","e2","e3"].map(function(i){return $(i).value.trim()}).filter(Boolean).join("\n") || "(vacío)"],
+      ["Elemento elegido", el],
+      ["Hipótesis", $("hip").value.trim() || "(vacío)"],
+      ["Fuente consultada", $("fuente").value.trim() || "(vacío)"],
+      ["Dato que confirma o corrige", $("dato").value.trim() || "(vacío)"],
+      ["Resultado", res],
+      ["Cambios realizados", $("corr").value.trim() || "(ninguno)"],
+      ["Tipo de visitante", $("vis").value],
+      ["Explicación final ("+contar()+" palabras)", $("exp").value.trim() || "(vacío)"],
+      ["Fotografía de detalle sin personas", $("foto1").checked ? "Sí" : "Pendiente"]
+    ];
+  }
+  function resumen(){
+    var dl = $("resumen"); dl.textContent="";
+    datos().forEach(function(p){
+      var dt=document.createElement("dt"); dt.textContent=p[0];
+      var dd=document.createElement("dd"); dd.textContent=p[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+  function texto(){
+    return "MIRA ANTES DE BUSCAR: LEE UNA PORTADA\n\n" + datos().map(function(p){return p[0]+":\n"+p[1]}).join("\n\n");
+  }
+  $("copiar").addEventListener("click", function(){
+    var t = texto();
+    function ok(){ $("estado").textContent="Copiado."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){$("estado").textContent="No se pudo copiar. Usa Descargar."}); }
+    else { $("estado").textContent="Tu navegador no permite copiar. Usa Descargar."; }
+  });
+  $("descargar").addEventListener("click", function(){
+    var b = new Blob([texto()],{type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "respuestas-parada.txt";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    $("estado").textContent="Archivo descargado.";
+  });
+  $("imprimir").addEventListener("click", function(){ window.print(); });
+
+  function ir(n){
+    parar();
+    paso = Math.max(0,Math.min(ids.length-1,n));
+    ids.forEach(function(id,i){ $(id).hidden = (i!==paso); });
+    $("etiqueta").textContent = etiquetas[paso];
+    var v = Math.max(0,Math.min(5,paso)); if (paso===6) v=5;
+    $("relleno").style.width = (v/5*100)+"%";
+    $("pb").setAttribute("aria-valuenow", v);
+    if (paso===3) opciones();
+    if (paso===1) segOk();
+    if (paso===6) resumen();
+    window.scrollTo(0,0);
+    var h = $(ids[paso]).querySelector("h2"); if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+  }
+  document.querySelectorAll("[data-next]").forEach(function(b){b.addEventListener("click",function(){ir(paso+1)})});
+  document.querySelectorAll("[data-prev]").forEach(function(b){b.addEventListener("click",function(){ir(paso-1)})});
+  mostrarEscena(0);
+  $("sub").textContent = "Pulsa «Ver vídeo» para empezar.";
+  ir(0);
+})();
+</script>
+</body>
+</html>
